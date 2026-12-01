@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Moon, Sun, Trash2 } from "lucide-react";
 import { useStore } from "@/lib/useStore";
+import { STATIC_MODE } from "@/lib/mode";
 import { clearAllData } from "@/lib/store";
 import type { LanguagePref } from "@/lib/types";
 
@@ -12,6 +13,13 @@ export default function ProfilePage() {
   const [status, setStatus] = useState<Status | null>(null);
 
   useEffect(() => {
+    // Static export (GitHub Pages) has no server to ask — the local engine
+    // is the engine, so report it directly instead of fetching a route
+    // that does not exist there.
+    if (STATIC_MODE) {
+      setStatus({ aiConfigured: false, engine: "local", model: null });
+      return;
+    }
     fetch("/api/status").then((r) => r.json()).then(setStatus).catch(() => setStatus(null));
   }, []);
 

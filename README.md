@@ -93,6 +93,49 @@ Import the repo in Vercel, framework preset Next.js, and set `AI_API_KEY`,
 `AI_BASE_URL`, `AI_MODEL` as environment variables if you want the server AI.
 No other configuration is needed; all user data stays in the visitor's browser.
 
+## Deploy (GitHub Pages)
+
+GitHub Pages serves static files only, so this needs the static-export
+build:
+
+```bash
+NEXT_PUBLIC_STATIC_EXPORT=1 npm run build   # emits the site into out/
+```
+
+Publish the contents of `out/` to GitHub Pages (for this repo the site is
+served under the `/KahaaniAI` project path — `next.config.ts` sets
+`basePath`/`assetPrefix` accordingly, only in this mode).
+
+**What works on Pages — everything the visitor can do.** The whole app is
+client-side there: discovery, profiles, the character creator, library,
+settings, and chat. Chat calls the built-in local story engine directly in
+the browser (`lib/mode.ts` switches the code path at build time) — the same
+engine, with the same memory extraction, relationship deltas and chapter
+rules that `/api/chat` runs server-side when no AI key is configured.
+Settings correctly reports the local engine; nothing tries to fetch the
+API routes, so there are no failed-request errors.
+
+**What does not work on Pages — the server AI path.** There is no server,
+so `AI_API_KEY` cannot be used: `/api/chat` and `/api/status` are not part
+of the exported site (the status route is emitted only as a static JSON
+file so the export build has no dynamic routes). For replies from a real
+model, deploy the normal build to a host with a server runtime (Vercel —
+see above). The two builds come from the same codebase; a plain
+`npm run build` is always the server build.
+
+**One Pages caveat — links to characters you create.** A static export can
+only serve pages generated at build time. The 9 seed characters have real
+`/character/<id>` and `/chat/<id>` pages. A character created on your
+device has a brand-new id, so its clean URL does not exist as a file on
+Pages and would 404 — including from in-app navigation. To keep created
+characters fully usable, the Pages build links to them through one extra
+prerendered page — `/character/play?c=<id>` and `/chat/play?c=<id>` — and
+the app resolves the real id at runtime. Everything works; only the URL
+shape differs. The remaining limitation: a *clean* custom-character URL
+(e.g. `/chat/char-abc123`, typed or pasted by hand) still 404s on Pages.
+On a server deploy none of this applies — clean URLs work for every
+character, including on hard refresh.
+
 ## Deliberately deferred from the PRD
 
 - **Firebase Auth / Firestore (§19–20)** — replaced by guest-first local

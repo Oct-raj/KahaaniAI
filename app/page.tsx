@@ -4,6 +4,7 @@ import { ArrowRight, Search } from "lucide-react";
 import { useStore } from "@/lib/useStore";
 import { allCharacters, findCharacter, recentConversations } from "@/lib/store";
 import { CATEGORIES } from "@/lib/data";
+import { characterPath, chatPath } from "@/lib/mode";
 import CharacterCard from "@/components/CharacterCard";
 import Cover from "@/components/Cover";
 
@@ -50,7 +51,7 @@ export default function HomePage() {
                         <div className="continue-last">{last ? last.text : c.firstMessage}</div>
                         <div className="meta">Chapter {conv.chapter} · Trust {conv.relationship.trust} · Friendship {conv.relationship.friendship}</div>
                       </div>
-                      <Link href={`/chat/${c.id}`} className="btn btn-small">Continue <ArrowRight size={16} strokeWidth={1.5} /></Link>
+                      <Link href={chatPath(c.id)} className="btn btn-small">Continue <ArrowRight size={16} strokeWidth={1.5} /></Link>
                     </div>
                   );
                 })}
@@ -92,7 +93,7 @@ export default function HomePage() {
               <div className="section-head"><h2 className="section-title">Recently used</h2></div>
               <div className="chip-row">
                 {recentChars.map((c) => c && (
-                  <Link key={c.id} href={`/character/${c.id}`} className="chip">{c.name}</Link>
+                  <Link key={c.id} href={characterPath(c.id)} className="chip">{c.name}</Link>
                 ))}
               </div>
             </section>

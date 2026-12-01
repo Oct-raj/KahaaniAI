@@ -5,6 +5,14 @@ import type { Character, Message, Relationship } from "@/lib/types";
 
 export const runtime = "nodejs";
 
+// Required so the GitHub Pages static-export build (output: "export") does
+// not fail on this route. Only GET route handlers can be exported, and this
+// route has none, so nothing for /api/chat is emitted into out/ — in static
+// mode the client calls the local engine directly instead (lib/mode.ts).
+// On a server, POST handling is unaffected: every POST still executes this
+// handler per request (verified against the production server build).
+export const dynamic = "force-static";
+
 // POST /api/chat — PRD §21/§22 architecture:
 // client → this route → (auth: guest/local in MVP) → context assembly
 // (personality + background + memories + relationship + story state + recent

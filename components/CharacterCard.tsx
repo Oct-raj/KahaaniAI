@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { Heart, Play } from "lucide-react";
 import type { Character } from "@/lib/types";
+import { characterPath, chatPath } from "@/lib/mode";
 import Cover from "./Cover";
 
 export default function CharacterCard({
@@ -13,12 +14,12 @@ export default function CharacterCard({
 }) {
   return (
     <article className="card">
-      <Link href={`/character/${character.id}`} className="card-cover-link">
+      <Link href={characterPath(character.id)} className="card-cover-link">
         <Cover character={character} />
       </Link>
       <div className="card-body">
         <div className="card-head">
-          <Link href={`/character/${character.id}`} className="card-name">{character.name}</Link>
+          <Link href={characterPath(character.id)} className="card-name">{character.name}</Link>
           <button
             type="button"
             className={favorite ? "icon-btn active" : "icon-btn"}
@@ -34,7 +35,7 @@ export default function CharacterCard({
         </div>
         <div className="card-foot">
           <span className="meta">{character.categories.join(" · ")}</span>
-          <Link href={`/chat/${character.id}`} className="btn btn-small">
+          <Link href={chatPath(character.id)} className="btn btn-small">
             <Play size={16} strokeWidth={1.5} /> Start
           </Link>
         </div>

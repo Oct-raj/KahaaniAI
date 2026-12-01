@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useStore } from "@/lib/useStore";
 import { uid } from "@/lib/store";
 import { CATEGORIES } from "@/lib/data";
+import { characterPath } from "@/lib/mode";
 import type { Character, LanguagePref, Visibility } from "@/lib/types";
 import Cover from "@/components/Cover";
 
@@ -63,7 +64,7 @@ export default function CreatePage() {
     }
     const character: Character = { ...preview, id: uid("char"), draft, createdAt: Date.now() };
     update((s) => ({ ...s, customCharacters: [...s.customCharacters, character] }));
-    router.push(draft ? "/library" : `/character/${character.id}`);
+    router.push(draft ? "/library" : characterPath(character.id));
   }
 
   return (

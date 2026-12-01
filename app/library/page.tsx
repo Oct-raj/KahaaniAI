@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Trash2 } from "lucide-react";
 import { useStore } from "@/lib/useStore";
 import { allCharacters, findCharacter, recentConversations } from "@/lib/store";
+import { chatPath } from "@/lib/mode";
 import CharacterCard from "@/components/CharacterCard";
 import Cover from "@/components/Cover";
 
@@ -55,7 +56,7 @@ export default function LibraryPage() {
                 <div className="continue-last">{last?.text}</div>
                 <div className="meta">Chapter {conv.chapter} of {c.chapters.length} · {conv.messages.length} messages · {new Date(conv.updatedAt).toLocaleDateString()}</div>
               </div>
-              <Link href={`/chat/${c.id}`} className="btn btn-small">Open</Link>
+              <Link href={chatPath(c.id)} className="btn btn-small">Open</Link>
               <button type="button" className="icon-btn" aria-label={`Delete conversation with ${c.name}`} onClick={() => deleteConversation(c.id, c.name)}>
                 <Trash2 size={18} strokeWidth={1.5} />
               </button>
@@ -103,7 +104,7 @@ export default function LibraryPage() {
                 <div className="continue-last">{c.description || c.tagline}</div>
                 <div className="meta">{c.visibility ?? "public"} · {c.categories.join(", ")}</div>
               </div>
-              {!c.draft && <Link href={`/chat/${c.id}`} className="btn btn-small">Chat</Link>}
+              {!c.draft && <Link href={chatPath(c.id)} className="btn btn-small">Chat</Link>}
               <button type="button" className="icon-btn" aria-label={`Delete character ${c.name}`} onClick={() => deleteCharacter(c.id, c.name)}>
                 <Trash2 size={18} strokeWidth={1.5} />
               </button>
