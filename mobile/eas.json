@@ -1,0 +1,1 @@
+{"build":{"preview":{"android":{"buildType":"apk"},"distribution":"internal","env":{}},"production":{"android":{"buildType":"app-bundle"}}},"cli":{"appVersionSource":"local","version":">= 16.0.0"},"submit":{}}

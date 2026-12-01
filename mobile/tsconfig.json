@@ -1,0 +1,1 @@
+{"compilerOptions":{"allowImportingTsExtensions":true,"moduleResolution":"bundler","noEmit":true,"strict":true,"types":["react","react-native","expo"]},"exclude":["node_modules","dist","tests"],"extends":"expo/tsconfig.base","include":["**/*.ts","**/*.tsx",".expo/types/**/*.ts","expo-env.d.ts"]}
