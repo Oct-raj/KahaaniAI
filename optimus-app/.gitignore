@@ -1,0 +1,9 @@
+*.iml
+.gradle
+/local.properties
+/build
+/app/build
+/.idea
+# Vosk model is downloaded during CI build (see .github/workflows/build.yml).
+# It is kept locally in the workspace copy so the project also builds offline.
+/app/src/main/assets/model/
