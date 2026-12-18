@@ -1,4 +1,8 @@
-# KahaaniAI
+# Fasora
+
+*Har raat, ek naya raaz.*
+
+> Formerly KahaaniAI — renamed to **Fasora** on 18 Dec 2026.
 
 An interactive story app: discover original AI characters, chat with them in
 **English, Hindi (Devanagari) and Hinglish**, and watch memory, relationships
@@ -103,7 +107,7 @@ NEXT_PUBLIC_STATIC_EXPORT=1 npm run build   # emits the site into out/
 ```
 
 Publish the contents of `out/` to GitHub Pages (for this repo the site is
-served under the `/KahaaniAI` project path — `next.config.ts` sets
+served under the `/Fasora` project path — `next.config.ts` sets
 `basePath`/`assetPrefix` accordingly, only in this mode).
 
 **What works on Pages — everything the visitor can do.** The whole app is
